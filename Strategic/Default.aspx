@@ -23,14 +23,41 @@
             </div>
         </section>
 
-        <%-- Quienes somos --%>
-        <section class="bv-seccion bv-nosotros">
-            <div class="bv-nosotros-texto">
+        <%-- Quienes somos: mision y vision. La declaracion queda a la vista y el desarrollo se despliega --%>
+        <section class="bv-seccion">
+            <div class="bv-encabezado">
                 <span class="bv-etiqueta"><%: Traductor.T("bienvenida.nosotros.etiqueta") %></span>
                 <h2><%: Traductor.T("bienvenida.nosotros.titulo") %></h2>
-                <p><%: Traductor.T("bienvenida.nosotros.texto1") %></p>
-                <p><%: Traductor.T("bienvenida.nosotros.texto2") %></p>
-                <p><%: Traductor.T("bienvenida.nosotros.texto3") %></p>
+            </div>
+            <div class="bv-proposito">
+                <div>
+                    <span class="bv-etiqueta"><%: Traductor.T("bienvenida.mision.titulo") %></span>
+                    <p><%: Traductor.T("bienvenida.mision.texto") %></p>
+                    <details class="bv-mas">
+                        <summary><span class="bv-mas-abrir"><%: Traductor.T("bienvenida.leerMas") %></span><span class="bv-mas-cerrar"><%: Traductor.T("bienvenida.verMenos") %></span></summary>
+                        <p><%: Traductor.T("bienvenida.mision.detalle1") %></p>
+                        <p><%: Traductor.T("bienvenida.mision.detalle2") %></p>
+                    </details>
+                </div>
+                <div>
+                    <span class="bv-etiqueta"><%: Traductor.T("bienvenida.vision.titulo") %></span>
+                    <p><%: Traductor.T("bienvenida.vision.texto") %></p>
+                    <details class="bv-mas">
+                        <summary><span class="bv-mas-abrir"><%: Traductor.T("bienvenida.leerMas") %></span><span class="bv-mas-cerrar"><%: Traductor.T("bienvenida.verMenos") %></span></summary>
+                        <p><%: Traductor.T("bienvenida.vision.detalle1") %></p>
+                        <p><%: Traductor.T("bienvenida.vision.detalle2") %></p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <%-- Que nos diferencia --%>
+        <section class="bv-seccion bv-diferencia">
+            <div class="bv-diferencia-texto">
+                <span class="bv-etiqueta"><%: Traductor.T("bienvenida.diferencia.etiqueta") %></span>
+                <h2><%: Traductor.T("bienvenida.diferencia.titulo") %></h2>
+                <p><%: Traductor.T("bienvenida.diferencia.texto1") %></p>
+                <p><%: Traductor.T("bienvenida.diferencia.texto2") %></p>
             </div>
             <ul class="bv-pilares">
                 <li>
@@ -46,22 +73,10 @@
                     <span><%: Traductor.T("bienvenida.pilar.acompanamiento.texto") %></span>
                 </li>
                 <li>
-                    <strong><%: Traductor.T("bienvenida.pilar.empresas.titulo") %></strong>
-                    <span><%: Traductor.T("bienvenida.pilar.empresas.texto") %></span>
+                    <strong><%: Traductor.T("bienvenida.pilar.equipo.titulo") %></strong>
+                    <span><%: Traductor.T("bienvenida.pilar.equipo.texto") %></span>
                 </li>
             </ul>
-        </section>
-
-        <%-- Mision y vision --%>
-        <section class="bv-seccion bv-proposito">
-            <div>
-                <span class="bv-etiqueta"><%: Traductor.T("bienvenida.mision.titulo") %></span>
-                <p><%: Traductor.T("bienvenida.mision.texto") %></p>
-            </div>
-            <div>
-                <span class="bv-etiqueta"><%: Traductor.T("bienvenida.vision.titulo") %></span>
-                <p><%: Traductor.T("bienvenida.vision.texto") %></p>
-            </div>
         </section>
 
         <%-- Que hacemos --%>

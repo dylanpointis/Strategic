@@ -1809,8 +1809,8 @@ textarea {
         margin: 0;
     }
 
-/* Quienes somos */
-.bv-nosotros {
+/* Que nos diferencia */
+.bv-diferencia {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 48px;
@@ -1844,6 +1844,60 @@ textarea {
         font-size: 1.2rem;
         font-weight: 500;
         line-height: 1.55;
+    }
+
+/* Desplegable "Leer mas" de mision y vision */
+.bv-mas {
+    margin-top: 14px;
+}
+
+    .bv-mas summary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--bv-primario);
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+    }
+
+        .bv-mas summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .bv-mas summary::after {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-right: 2px solid currentColor;
+            border-bottom: 2px solid currentColor;
+            transform: translateY(-2px) rotate(45deg);
+            transition: transform 0.2s ease;
+        }
+
+        .bv-mas summary:hover {
+            color: var(--bv-primario-hover);
+        }
+
+    .bv-mas[open] summary::after {
+        transform: translateY(2px) rotate(-135deg);
+    }
+
+    .bv-mas .bv-mas-cerrar,
+    .bv-mas[open] .bv-mas-abrir {
+        display: none;
+    }
+
+    .bv-mas[open] .bv-mas-cerrar {
+        display: inline;
+    }
+
+    .bienvenida .bv-proposito .bv-mas p {
+        margin: 12px 0 0;
+        color: var(--bv-texto-secundario);
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.65;
     }
 
 .bv-pilares {
@@ -2142,7 +2196,7 @@ textarea {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 991.98px) {
-    .bv-nosotros,
+    .bv-diferencia,
     .bv-proposito {
         grid-template-columns: minmax(0, 1fr);
     }
