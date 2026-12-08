@@ -3,6 +3,7 @@ using BLL;
 using Services;
 using Strategic.Seguridad;
 using System;
+using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -47,6 +48,9 @@ namespace Strategic
             chkBloqueado.Text = Traductor.T("modificarUsuario.bloqueado");
             btnGuardar.Text = Traductor.T("comun.guardarCambios");
             btnCancelar.Text = Traductor.T("comun.cancelar");
+            btnRestablecerClave.Text = Traductor.T("modificarUsuario.restablecerClave");
+            btnRestablecerClave.OnClientClick = string.Format("return confirm('{0}');",
+                HttpUtility.JavaScriptStringEncode(Traductor.T("modificarUsuario.confirmarRestablecer")));
             btnVolver.Text = Traductor.T("comun.volverAlListado");
 
             // Lo que se arma al cargar el usuario solo existe una vez
@@ -101,6 +105,41 @@ namespace Strategic
             {
                 lblError.Text = Server.HtmlEncode(ex.Message);
             }
+        }
+
+        protected void btnRestablecerClave_Click(object sender, EventArgs e)
+        {
+            BEUsuario usuario;
+
+            try
+            {
+                usuario = bllUsuario.RestablecerClave(UsuarioEditado, SessionManager.UsuarioActual.NombreUsuario);
+            }
+            catch (Exception ex)
+            {
+                lblError.Text = Server.HtmlEncode(ex.Message);
+                return;
+            }
+
+            string mensaje = Traductor.T("modificarUsuario.claveRestablecida", usuario.NombreUsuario);
+
+            // La clave ya quedo restablecida: si el mail falla solo se avisa
+            try
+            {
+                MailService.EnviarMail(usuario.Email,
+                    Traductor.T("mail.restablecerClave.asunto"),
+                    Traductor.T("mail.restablecerClave.cuerpo", usuario.Nombre, usuario.NombreUsuario),
+                    null,
+                    null);
+
+                mensaje += " " + Traductor.T("modificarUsuario.avisoEnviado", usuario.Email);
+            }
+            catch (Exception)
+            {
+                lblError.Text = Server.HtmlEncode(Traductor.T("error.mailRestablecerNoEnviado"));
+            }
+
+            lblExito.Text = Server.HtmlEncode(mensaje);
         }
 
         protected void btnCancelar_Click(object sender, EventArgs e)

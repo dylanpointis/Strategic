@@ -423,6 +423,33 @@ namespace BLL
 
         #endregion
 
+        #region Restablecer clave
+
+        // Vuelve la clave a la clave por defecto (nombre.apellido) con una sal
+        // nueva. Devuelve el usuario para que la pantalla le mande el aviso
+        public BEUsuario RestablecerClave(string nombreUsuario, string nombreUsuarioEnSesion)
+        {
+            BEUsuario usuario = TraerUsuarioPorNombre(nombreUsuario);
+
+            if (usuario == null)
+            {
+                throw new Exception(Traductor.T("error.usuarioNoEncontrado"));
+            }
+
+            string sal;
+            usuario.Clave = Encriptacion.EncriptarPBKDF2(ClavePorDefecto.Generar(usuario.Nombre, usuario.Apellido), out sal);
+            usuario.Salt = sal;
+
+            dalUsuario.ModificarClave(usuario.NombreUsuario, usuario.Clave, usuario.Salt);
+            bllDigitoVerificador.PersistirDV("Usuario");
+
+            RegistrarEventoDeUsuarios(nombreUsuarioEnSesion, "Restablecimiento de clave", usuario.NombreUsuario);
+
+            return usuario;
+        }
+
+        #endregion
+
         #region Validaciones
 
         private void ValidarDatos(BEUsuario usuario, bool esAlta)

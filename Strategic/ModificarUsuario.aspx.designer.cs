@@ -114,7 +114,13 @@ namespace Strategic
         
         protected global::System.Web.UI.WebControls.Button btnCancelar;
 
-        
+        // Control btnRestablecerClave.
+        protected global::System.Web.UI.WebControls.Button btnRestablecerClave;
+
+        // Control lblExito.
+        protected global::System.Web.UI.WebControls.Label lblExito;
+
+
         /// Control lblError.
         
         protected global::System.Web.UI.WebControls.Label lblError;

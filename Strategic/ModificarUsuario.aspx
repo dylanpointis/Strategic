@@ -58,8 +58,10 @@
                 <div class="formulario-acciones">
                     <asp:Button ID="btnGuardar" runat="server" CssClass="btn btn-strategic" ValidationGroup="Modificar" OnClick="btnGuardar_Click" />
                     <asp:Button ID="btnCancelar" runat="server" CssClass="btn btn-strategic-outline" CausesValidation="false" OnClick="btnCancelar_Click" />
+                    <asp:Button ID="btnRestablecerClave" runat="server" CssClass="btn btn-strategic-outline" CausesValidation="false" OnClick="btnRestablecerClave_Click" />
                 </div>
 
+                <asp:Label ID="lblExito" runat="server" CssClass="mensaje-exito" EnableViewState="false"></asp:Label>
                 <asp:Label ID="lblError" runat="server" CssClass="mensaje-error" EnableViewState="false"></asp:Label>
             </div>
         </asp:Panel>
